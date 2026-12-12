@@ -1,28 +1,34 @@
 const { app, BrowserWindow, dialog, shell } = require('electron');
 const path = require('path');
 
-const APP_TITLE = 'মদিনাতুল উলুম';   // এখানে আপনার পছন্দের নাম দিন
-const PARTITION = 'persist:madrasa'; // persist: থাকলে লগইন সেভ থাকে
+const APP_TITLE = 'মদিনাতুল উলুম';
+const PARTITION = 'persist:madrasa';
+
+// টাস্কবারে সঠিক আইকন দেখানোর জন্য
+app.setAppUserModelId('com.madrasa.app');
+
+// প্যাকেজ করা অ্যাপে আইকন resources ফোল্ডারে থাকে
+const ICON_PATH = app.isPackaged
+  ? path.join(process.resourcesPath, 'icon.ico')
+  : path.join(__dirname, 'icon.ico');
 
 function createWindow() {
   const win = new BrowserWindow({
     width: 1280,
     height: 800,
     title: APP_TITLE,
-    icon: path.join(__dirname, 'icon.ico'),
+    icon: ICON_PATH,
     autoHideMenuBar: true,
     backgroundColor: '#0a1060',
     show: false,
     webPreferences: {
-      partition: PARTITION,
-      webviewTag: false
+      partition: PARTITION
     }
   });
 
   win.setTitle(APP_TITLE);
   win.webContents.on('page-title-updated', (e) => e.preventDefault());
 
-  // জানালা তৈরি হলেই দেখাও (সাদা পর্দা এড়াতে)
   win.once('ready-to-show', () => {
     win.maximize();
     win.show();
@@ -30,14 +36,13 @@ function createWindow() {
 
   win.loadFile(path.join(__dirname, 'index.html'));
 
-  // নতুন উইন্ডো/লিংক ব্রাউজারে খুলবে
   win.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url);
     return { action: 'deny' };
   });
 
-  // ডাউনলোড: সেভ করার জায়গা জিজ্ঞেস করবে
   const ses = win.webContents.session;
+
   ses.on('will-download', (event, item) => {
     const defaultPath = path.join(app.getPath('downloads'), item.getFilename());
     item.setSavePath(defaultPath);
@@ -57,7 +62,6 @@ function createWindow() {
     });
   });
 
-  // Google-এর iframe-বাধা সরানো
   ses.webRequest.onHeadersReceived((details, callback) => {
     const h = details.responseHeaders;
     Object.keys(h).forEach((k) => {
