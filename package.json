@@ -1,6 +1,6 @@
 {
   "name": "madrasa-app",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "মদিনাতুল উলুম ম্যানেজমেন্ট",
   "author": "Abusayed",
   "main": "main.js",
@@ -15,7 +15,10 @@
   "build": {
     "appId": "com.madrasa.app",
     "productName": "Madinatul Ulum",
-    "files": ["main.js", "index.html", "icon.ico", "logo.png"],
+    "files": ["main.js", "index.html", "logo.png"],
+    "extraResources": [
+      { "from": "icon.ico", "to": "icon.ico" }
+    ],
     "win": {
       "target": "nsis",
       "icon": "icon.ico"
@@ -25,7 +28,10 @@
       "perMachine": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "runAfterFinish": true
+      "runAfterFinish": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "shortcutName": "Madinatul Ulum"
     }
   }
 }
