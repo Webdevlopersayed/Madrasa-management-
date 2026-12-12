@@ -1,0 +1,29 @@
+name: Build EXE
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: কোড নামানো
+        uses: actions/checkout@v4
+
+      - name: Node.js সেটআপ
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: প্যাকেজ ইনস্টল
+        run: npm install
+
+      - name: EXE বিল্ড
+        run: npm run build
+
+      - name: ইনস্টলার আপলোড
+        uses: actions/upload-artifact@v4
+        with:
+          name: Abusayed-Installer
+          path: dist/*.exe
