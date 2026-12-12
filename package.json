@@ -6,7 +6,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win portable --publish never"
+    "build": "electron-builder --win nsis --publish never"
   },
   "devDependencies": {
     "electron": "^31.0.0",
@@ -14,7 +14,14 @@
   },
   "build": {
     "appId": "com.example.mywebapp",
-    "productName": "MyWebApp",
-    "win": { "target": "portable" }
+    "productName": "Abusayed",
+    "win": { "target": "nsis" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true
+    }
   }
 }
